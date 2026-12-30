@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Event Registration Website</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" href="#home">
+                    Tech Training
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="navbarMenu">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#workshops">
+                                Workshops
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#register">
+                                Register
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Home Section -->
+        <section id="home" class="container text-center py-5">
+
+            <h1 class="display-4 fw-bold">
+                Welcome to Tech Training Workshops
+            </h1>
+
+            <p class="lead mt-3">
+                Learn Java, Angular, Python and Data Analytics
+                from industry experts.
+            </p>
+
+            <a href="#register" class="btn btn-primary btn-lg mt-3">
+                Register Now
+            </a>
+
+        </section>
+
+
+        <!-- Workshops Section -->
+        <section id="workshops" class="container py-5">
+
+            <h2 class="text-center mb-4">
+                Our Workshops
+            </h2>
+
+            <p class="text-center">
+                Explore our upcoming technology workshops.
+            </p>
+
+            <!-- Workshop cards will be generated using TypeScript -->
+            <div id="workshopContainer" class="row g-4">
+
+            </div>
+
+        </section>
+
+
+        <!-- Registration Section -->
+        <section id="register" class="container py-5">
+
+            <h2 class="text-center mb-4">
+                Workshop Registration
+            </h2>
+
+            <p class="text-center">
+                Fill in your details to register for a workshop.
+            </p>
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-8 col-lg-6">
+
+                    <div class="card shadow">
+
+                        <div class="card-body p-4">
+
+                            <!-- Registration Form -->
+                            <form id="registrationForm" novalidate>
+
+                                <!-- Full Name -->
+                                <div class="mb-3">
+
+                                    <label for="fullName" class="form-label">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="fullName"
+                                        class="form-control"
+                                        placeholder="Enter your full name"
+                                        required>
+
+                                    <div id="nameError"
+                                         class="text-danger small">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Email Address -->
+                                <div class="mb-3">
+
+                                    <label for="email" class="form-label">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        class="form-control"
+                                        placeholder="Enter your email"
+                                        required>
+
+                                    <div id="emailError"
+                                         class="text-danger small">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Phone Number -->
+                                <div class="mb-3">
+
+                                    <label for="phone" class="form-label">
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        class="form-control"
+                                        placeholder="Enter 10-digit phone number"
+                                        maxlength="10"
+                                        required>
+
+                                    <div id="phoneError"
+                                         class="text-danger small">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Workshop Selection -->
+                                <div class="mb-3">
+
+                                    <label for="workshop" class="form-label">
+                                        Select Workshop
+                                    </label>
+
+                                    <select
+                                        id="workshop"
+                                        class="form-select"
+                                        required>
+
+                                        <option value="">
+                                            Choose Workshop
+                                        </option>
+
+                                        <option value="1">Java</option>
+                                        <option value="2">Angular</option>
+                                        <option value="3">Python</option>
+                                        <option value="4">Data Analytics</option>
+
+                                    </select>
+
+                                    <div id="workshopError"
+                                         class="text-danger small">
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Experience Level -->
+                                <div class="mb-3">
+
+                                    <label for="experience" class="form-label">
+                                        Experience Level
+                                    </label>
+
+                                    <select
+                                        id="experience"
+                                        class="form-select">
+
+                                        <option value="">
+                                            Select Experience
+                                        </option>
+
+                                        <option value="Beginner">
+                                            Beginner
+                                        </option>
+
+                                        <option value="Intermediate">
+                                            Intermediate
+                                        </option>
+
+                                        <option value="Advanced">
+                                            Advanced
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Buttons -->
+                                <div class="d-flex gap-3">
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary">
+                                        Register
+                                    </button>
+
+                                    <button
+                                        type="reset"
+                                        class="btn btn-secondary">
+                                        Reset
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+
+                            <!-- Confirmation Message -->
+                            <div
+                                id="confirmationMessage"
+                                class="alert alert-success mt-4 d-none"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+
+                            <!-- Registration Count -->
+                            <p class="mt-3">
+                                Total Registrations:
+                                <strong id="registrationCount">0</strong>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer id="contact"
+            class="bg-dark text-white text-center py-4">
+
+        <div class="container">
+
+            <h5>Tech Training</h5>
+
+            <p>
+                Contact: training@example.com
+            </p>
+
+            <p class="mb-0">
+                &copy; 2026 Tech Training Workshops.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Compiled TypeScript -->
+    <script src="app.js" defer></script>
+
+</body>
+
+</html>

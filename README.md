@@ -86,3 +86,7 @@ Nagesh
 ## Project Type
 
 Frontend Development Practice Assignment 1
+
+Link:
+
+file:///C:/Users/nages/OneDrive/Documents/event-registration/index.html
